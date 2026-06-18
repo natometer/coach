@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natalie Frantsits — Coaching</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #f4f6fb;
+      --terra: #1a3a6b;
+      --terra-light: #2b5db5;
+      --bone: #ffffff;
+      --dark: #0f2150;
+      --mid: #4a5a7a;
+      --light: #c4cedf;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--sand);
+      color: var(--dark);
+      font-family: 'Space Mono', monospace;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+
+    /* NAV */
+    nav {
+      background: var(--bone);
+      border-bottom: 1px solid var(--light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .04em;
+      color: var(--terra);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover { color: var(--terra); }
+
+    /* LAYOUT */
+    .page { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 72px 0; }
+
+    section + section { border-top: 1px solid var(--light); }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--terra);
+      border-bottom: 2px solid var(--terra);
+      padding-bottom: 5px;
+      margin-bottom: 32px;
+      display: inline-block;
+    }
+
+    /* HERO */
+    #hero {
+      background: var(--bone);
+      padding: 80px 0 72px;
+      border-top: none;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      color: var(--mid);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero-headline {
+      font-weight: 700;
+      font-size: clamp(24px, 4.5vw, 44px);
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      color: var(--terra);
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .hero-body {
+      max-width: 600px;
+      color: var(--dark);
+      margin-bottom: 36px;
+    }
+
+    .hero-body p + p { margin-top: 14px; }
+
+    /* BUTTON */
+    .btn {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--terra);
+      color: #fff;
+      border: 2px solid var(--terra);
+    }
+
+    .btn-primary:hover {
+      background: var(--terra-light);
+      border-color: var(--terra-light);
+    }
+
+    /* OUTCOMES */
+    #outcomes { background: var(--sand); }
+
+    .outcomes-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .outcomes-list li {
+      padding: 11px 0 11px 20px;
+      border-bottom: 1px solid var(--light);
+      position: relative;
+      color: var(--dark);
+    }
+
+    .outcomes-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 8px;
+      height: 2px;
+      background: var(--terra);
+    }
+
+    .outcomes-list li:first-child { border-top: 1px solid var(--light); }
+
+    .outcomes-note {
+      font-style: italic;
+      color: var(--mid);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    /* DIFFERENT */
+    #different { background: var(--bone); }
+
+    .prose p { color: var(--dark); max-width: 620px; }
+    .prose p + p { margin-top: 18px; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--sand); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .testimonial-card {
+      background: var(--bone);
+      border: 1px solid var(--light);
+      border-radius: 4px;
+      padding: 24px 22px;
+      box-shadow: 0 1px 6px rgba(10,32,80,.06);
+    }
+
+    .testimonial-quote {
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .testimonial-name {
+      font-size: .75rem;
+      letter-spacing: .06em;
+      color: var(--mid);
+      font-weight: 700;
+    }
+
+    /* PRICING */
+    #work { background: var(--bone); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .pricing-card {
+      background: var(--sand);
+      border: 1px solid var(--light);
+      border-radius: 4px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pricing-name {
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--terra);
+      letter-spacing: .03em;
+    }
+
+    .pricing-price {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--dark);
+    }
+
+    .pricing-meta {
+      font-size: .72rem;
+      letter-spacing: .05em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+
+    .pricing-desc {
+      font-size: .88rem;
+      color: var(--dark);
+      flex: 1;
+    }
+
+    .pricing-cta {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--terra);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 4px;
+    }
+
+    .pricing-cta:hover { color: var(--terra-light); }
+
+    .pricing-note {
+      font-size: .78rem;
+      color: var(--mid);
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    /* FAQ */
+    #faq { background: var(--sand); }
+
+    details { border-top: 1px solid var(--light); }
+    details:last-of-type { border-bottom: 1px solid var(--light); }
+
+    summary {
+      font-weight: 700;
+      font-size: .88rem;
+      padding: 18px 0;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--dark);
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.1rem;
+      color: var(--terra);
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    details[open] summary::after { content: '\2212'; }
+
+    .faq-answer {
+      padding: 0 0 20px;
+      color: var(--mid);
+      max-width: 620px;
+      font-size: .88rem;
+    }
+
+    /* CLOSING */
+    #closing {
+      background: var(--terra);
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    #closing .closing-line {
+      font-style: italic;
+      color: rgba(255,255,255,.85);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    #closing .btn-light {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--terra);
+      border: 2px solid #fff;
+      transition: background .15s;
+      margin-bottom: 20px;
+    }
+
+    #closing .btn-light:hover { background: var(--sand); border-color: var(--sand); }
+
+    #closing .closing-email {
+      display: block;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,.7);
+      margin-top: 4px;
+    }
+
+    #closing .closing-email:hover { color: #fff; }
+
+    /* FOOTER */
+    footer { background: var(--dark); padding: 24px; }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .72rem;
+      letter-spacing: .05em;
+      color: #8a9ab8;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-inner a { color: #8a9ab8; text-decoration: underline; text-underline-offset: 2px; }
+    .footer-inner a:hover { color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      section { padding: 52px 0; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: .7rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      #closing { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Natalie Frantsits</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work with me</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="page">
+    <p class="hero-eyebrow">Coaching &middot; Online &middot; Vienna</p>
+    <h1 class="hero-headline">You have thought about it carefully. And you are still stuck. That is exactly what this is for.</h1>
+    <div class="hero-body">
+      <p>You are not as stuck as you think. And some of what is keeping you there was chosen by an earlier version of you, or by someone else entirely.</p>
+      <p>I help thoughtful, capable people find where they have more room to move than they realized, and take one honest step toward a life that is genuinely theirs.</p>
+    </div>
+    <a href="#" class="btn btn-primary">Book a free 20-min call &rarr;</a>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="page">
+    <span class="section-label">This is what becomes possible</span>
+    <ul class="outcomes-list">
+      <li>Trust yourself to figure it out, even when the path is not fully clear</li>
+      <li>Make a decision you have been putting off for months and feel good about it</li>
+      <li>Recognize your own patterns instead of being surprised by them again</li>
+      <li>Have the conversation you have been avoiding</li>
+      <li>Stop waiting to feel ready, and take the next step anyway</li>
+      <li>Live your relationships more freely and more deliberately</li>
+    </ul>
+    <p class="outcomes-note">Sometimes it just means getting clarity on what is in the way. Sometimes it just means giving yourself permission to want what you already know you want.</p>
+    <a href="#" class="btn btn-primary">Book a free 20-min call &rarr;</a>
+  </div>
+</section>
+
+<!-- DIFFERENT -->
+<section id="different">
+  <div class="page">
+    <span class="section-label">What makes this different</span>
+    <div class="prose">
+      <p>Most people who come here have already thought hard about the problem. They have talked to friends, journaled, researched. They are not lacking intelligence or self-awareness.</p>
+      <p>What is missing is someone who can see what is hard to see from inside the situation.</p>
+      <p>I believe most people have more room to move than they think. My job is to help you find it.</p>
+      <p>You have already overcome more than you think. Part of what we do is make that visible, and use it. People often leave realizing they were further along than they thought, and that the next move was closer than it seemed.</p>
+      <p>I bring analytical precision and genuine warmth to every conversation. I do not simplify what is genuinely complex. And I do not let people stay stuck in thinking when what they need is one honest next step.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="page">
+    <span class="section-label">What clients say</span>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"It felt like a conversation with an old friend. We were looking for a framework for a non-monogamous relationship. In our conversation together, the three of us, we developed a good communication framework and strategies to shape our relationship independently in the future."</p>
+        <p class="testimonial-name">M. &amp; G., couples coaching</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Natalie has a special gift: she meets you even when your thoughts are in chaos and gently organises them with ease. She gives you clarity and your individual formula so things start to make sense."</p>
+        <p class="testimonial-name">Julia</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Her approach is very creative and offers new perspectives. There is deep value behind her ideas, and I took a lot from the coaching."</p>
+        <p class="testimonial-name">Harald</p>
+      </div>
+    </div>
+    <a href="#" class="btn btn-primary">Book a free 20-min call &rarr;</a>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="work">
+  <div class="page">
+    <span class="section-label">Work with me</span>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <p class="pricing-name">Free discovery call</p>
+        <p class="pricing-price">Free</p>
+        <p class="pricing-meta">20 min &middot; Online</p>
+        <p class="pricing-desc">We find out if this is a good fit. No pressure, no pitch.</p>
+        <a href="#" class="pricing-cta">Book a discovery call &rarr;</a>
+      </div>
+
+      <div class="pricing-card">
+        <p class="pricing-name">Single session</p>
+        <p class="pricing-price">&euro;150</p>
+        <p class="pricing-meta">Founding rate &middot; 60&ndash;75 min &middot; Online</p>
+        <p class="pricing-desc">Bring whatever is taking up the most space right now. We find what is actually going on and identify one honest next step.</p>
+        <a href="#" class="pricing-cta">Book a session &rarr;</a>
+      </div>
+
+      <div class="pricing-card">
+        <p class="pricing-name">Couples session</p>
+        <p class="pricing-price">&euro;240</p>
+        <p class="pricing-meta">Founding rate &middot; 75&ndash;90 min &middot; Online</p>
+        <p class="pricing-desc">For couples who want to understand what is really happening between them. All relationship structures and orientations welcome.</p>
+        <a href="#" class="pricing-cta">Book a couples session &rarr;</a>
+      </div>
+
+      <div class="pricing-card">
+        <p class="pricing-name">4 sessions</p>
+        <p class="pricing-price">&euro;540</p>
+        <p class="pricing-meta">Founding rate &middot; Online</p>
+        <p class="pricing-desc">For patterns, deep-rooted beliefs, and transitions that need more than one conversation. People pleasing, perfectionism, procrastination: these take time. The goal is that you need this less over time, not more.</p>
+        <a href="mailto:hello@nataliefrantsits.com" class="pricing-cta">Get in touch &rarr;</a>
+      </div>
+
+      <div class="pricing-card">
+        <p class="pricing-name">8 sessions</p>
+        <p class="pricing-price">&euro;1080</p>
+        <p class="pricing-meta">Founding rate &middot; Online</p>
+        <p class="pricing-desc">For deeper, sustained work on identity, patterns, and long-term direction.</p>
+        <a href="mailto:hello@nataliefrantsits.com" class="pricing-cta">Get in touch &rarr;</a>
+      </div>
+
+    </div>
+    <p class="pricing-note">Sessions draw on the Hoffmann method, a certified coaching framework.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="page">
+    <span class="section-label">Frequently asked questions</span>
+
+    <details>
+      <summary>Is this therapy?</summary>
+      <p class="faq-answer">No. Coaching focuses on where you are now and where you want to go. I work with your current situation, your patterns, and your next steps, not with processing the past or working through trauma. If I believe therapy would serve you better, I will say so honestly.</p>
+    </details>
+
+    <details>
+      <summary>Can one session really make a difference?</summary>
+      <p class="faq-answer">Often, yes. One conversation can move something that has been sitting still for a long time: a decision that finally becomes clear, a pattern that suddenly has a name, a next step that was not visible before. Some things take longer. Both are fine.</p>
+    </details>
+
+    <details>
+      <summary>I have tried coaching before and it did not really work.</summary>
+      <p class="faq-answer">That is worth taking seriously. A lot of coaching stays on the surface: reframing, motivation, general advice. What I do is more precise, finding the actual structure of what is keeping things in place. Whether that is different enough from what you tried, one conversation will tell you.</p>
+    </details>
+
+    <details>
+      <summary>Who is this for?</summary>
+      <p class="faq-answer">Thoughtful, capable people navigating decisions, relationships, transitions, or recurring patterns. I work in German and English, with individuals and couples. I work with queer and non-monogamous relationships too.</p>
+    </details>
+
+    <details>
+      <summary>Do I need to prepare?</summary>
+      <p class="faq-answer">No. Come exactly as you are.</p>
+    </details>
+
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section id="closing">
+  <p class="closing-line">What you have to offer the world is unique. The world needs you in it, fully, not just functioning.</p>
+  <a href="#" class="btn-light">Book a free 20-min call &rarr;</a>
+  <a href="mailto:hello@nataliefrantsits.com" class="closing-email">hello@nataliefrantsits.com</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span>&copy; 2025 Natalie Frantsits</span>
+    <a href="mailto:hello@nataliefrantsits.com">hello@nataliefrantsits.com</a>
+  </div>
+</footer>
+
+</body>
+</html>

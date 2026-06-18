@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Natalie Frantsits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #f4f6fb;
+      --terra: #1a3a6b;
+      --terra-light: #2b5db5;
+      --bone: #ffffff;
+      --dark: #0f2150;
+      --mid: #4a5a7a;
+      --light: #c4cedf;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--sand);
+      color: var(--dark);
+      font-family: 'Space Mono', monospace;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+
+    /* NAV */
+    nav {
+      background: var(--bone);
+      border-bottom: 1px solid var(--light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .04em;
+      color: var(--terra);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover { color: var(--terra); }
+
+    /* LAYOUT */
+    .page { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--terra);
+      border-bottom: 2px solid var(--terra);
+      padding-bottom: 5px;
+      margin-bottom: 28px;
+      display: inline-block;
+    }
+
+    /* ABOUT HERO */
+    #about-hero {
+      background: var(--bone);
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--light);
+    }
+
+    .about-headline {
+      font-weight: 700;
+      font-size: clamp(24px, 4.5vw, 44px);
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      color: var(--terra);
+      margin-bottom: 36px;
+      max-width: 600px;
+    }
+
+    .about-body {
+      max-width: 620px;
+      color: var(--dark);
+    }
+
+    .about-body p + p { margin-top: 18px; }
+
+    /* FACTS + CREDENTIALS */
+    #facts {
+      background: var(--sand);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--light);
+    }
+
+    #credentials {
+      background: var(--bone);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--light);
+    }
+
+    .simple-list {
+      list-style: none;
+      max-width: 620px;
+    }
+
+    .simple-list li {
+      padding: 11px 0 11px 20px;
+      border-bottom: 1px solid var(--light);
+      position: relative;
+      color: var(--dark);
+    }
+
+    .simple-list li:first-child { border-top: 1px solid var(--light); }
+
+    .simple-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 8px;
+      height: 2px;
+      background: var(--terra);
+    }
+
+    /* CLOSING */
+    #closing {
+      background: var(--terra);
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .closing-line {
+      font-style: italic;
+      color: rgba(255,255,255,.85);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .btn-light {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--terra);
+      border: 2px solid #fff;
+      transition: background .15s;
+      margin-bottom: 20px;
+    }
+
+    .btn-light:hover { background: var(--sand); border-color: var(--sand); }
+
+    .closing-email {
+      display: block;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,.7);
+      margin-top: 4px;
+    }
+
+    .closing-email:hover { color: #fff; }
+
+    /* FOOTER */
+    footer { background: var(--dark); padding: 24px; }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .72rem;
+      letter-spacing: .05em;
+      color: #8a9ab8;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-inner a { color: #8a9ab8; text-decoration: underline; text-underline-offset: 2px; }
+    .footer-inner a:hover { color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      #about-hero, #facts, #credentials { padding: 52px 0; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: .7rem; }
+      #closing { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Natalie Frantsits</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work with me</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ABOUT HERO -->
+<section id="about-hero">
+  <div class="page">
+    <h1 class="about-headline">Warmth, clarity, and curiosity.</h1>
+    <div class="about-body">
+      <p>I have always been interested in how people make decisions.</p>
+      <p>Not just the big ones, career changes, relationships, moving countries, but the quieter moments too. The places where we know something is not working anymore, yet are not sure what comes next.</p>
+      <p>For a long time I tried to understand those questions through analysis. I studied Quantitative Finance, graduated at the top of my class, and went on to begin a PhD in Statistics. I spent years teaching research methods and statistics at university level, helping thousands of students make sense of complexity.</p>
+      <p>What surprised me was that the most meaningful conversations were rarely about the material itself. They were about uncertainty.</p>
+      <p>Should I stay or leave? What if I choose wrong? How do I know what I really want? How do I move forward when part of me wants one thing and another part wants something else?</p>
+      <p>Those questions fascinated me then and they still do.</p>
+      <p>Eventually I realized that what I enjoyed most was not teaching formulas or theories. It was helping people think clearly when life became complicated. That is what led me to coaching.</p>
+      <p>Today I work with thoughtful, capable people who are facing a decision, a transition, a relationship challenge, or a recurring pattern they can no longer ignore.</p>
+      <p>What I bring is a combination that is genuinely hard to find: the ability to understand the emotional reality of a situation without losing sight of its structure. Empathy without losing clarity.</p>
+      <p>I will not tell you what to do. But I will help you understand what is actually happening, what matters most, and what your next step might be.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section id="facts">
+  <div class="page">
+    <span class="section-label">A few things about me</span>
+    <ul class="simple-list">
+      <li>I left a PhD after three years because continuing no longer felt like the right choice.</li>
+      <li>I moved to Portugal to experience a different culture and way of living.</li>
+      <li>I study musicology and am fascinated by what music does to how we feel and think.</li>
+      <li>I play several instruments and write songs to make sense of life.</li>
+      <li>I still get excited by good questions.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="page">
+    <span class="section-label">Credentials</span>
+    <ul class="simple-list">
+      <li>MSc Quantitative Finance, WU Wien, valedictorian</li>
+      <li>Certified Hoffmann method coach</li>
+      <li>University lecturer, Statistics and Research Methods</li>
+      <li>Musicology studies, music cognition</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section id="closing">
+  <p class="closing-line">What you have to offer the world is unique. The world needs you in it, fully, not just functioning.</p>
+  <a href="#" class="btn-light">Book a free 20-min call &rarr;</a>
+  <a href="mailto:hello@nataliefrantsits.com" class="closing-email">hello@nataliefrantsits.com</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span>&copy; 2025 Natalie Frantsits</span>
+    <a href="mailto:hello@nataliefrantsits.com">hello@nataliefrantsits.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
